@@ -36,6 +36,7 @@ You are working in the **PRESENTATION LAYER** - the user interface and interacti
 
 ## Widget Rules:
 - Keep widgets **stateless** unless absolutely necessary
+- **ALWAYS use `const` constructors** - critical for Flutter performance
 - Use BlocBuilder/BlocSelector to subscribe to Cubit state
 - Separate widget logic into focused, reusable components
 - Follow atomic design hierarchy for organization
@@ -92,4 +93,5 @@ NEVER use:
 - Direct Cubit instantiation (use context.read())
 - Business logic in widget build methods
 - Direct external service calls from widgets
-- Magic numbers or hardcoded strings 
+- Magic numbers or hardcoded strings
+- **Non-const constructors** when const is available (performance killer!) 
