@@ -1,24 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:la/application/locations/locations_cubit.dart';
+import 'package:la/application/location_list/location_list_cubit.dart';
 import 'package:la/presentation/core/theme/la_theme.dart';
 import 'package:la/presentation/core/widgets/atoms/import.dart';
 import 'package:la/presentation/core/widgets/organisms/import.dart';
 import 'package:la/presentation/core/widgets/templates/import.dart';
-import 'package:la/presentation/locations/widgets/location_card.dart';
+import 'package:la/presentation/location_list/widgets/location_card.dart';
 import 'package:la/setup.dart';
 
-class LocationsPage extends StatelessWidget {
-  const LocationsPage({super.key});
+class LocationListPage extends StatelessWidget {
+  const LocationListPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<LocationsCubit>(
+    return BlocProvider<LocationListCubit>(
       create: (BuildContext context) {
-        return getIt<LocationsCubit>()..init();
+        return getIt<LocationListCubit>()..init();
       },
-      child: BlocBuilder<LocationsCubit, LocationsState>(
-        builder: (BuildContext context, LocationsState state) {
+      child: BlocBuilder<LocationListCubit, LocationListState>(
+        builder: (BuildContext context, LocationListState state) {
           return LaScaffold(
             appBar: const LaAppBar(
               title: 'Locations',
@@ -31,15 +31,15 @@ class LocationsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, LocationsState state) {
+  Widget _buildBody(BuildContext context, LocationListState state) {
     switch (state.status) {
-      case LocationsStatus.initial:
-      case LocationsStatus.loading:
+      case LocationListStatus.initial:
+      case LocationListStatus.loading:
         return const Center(
           child: CircularProgressIndicator(),
         );
 
-      case LocationsStatus.loaded:
+      case LocationListStatus.loaded:
         if (state.locations.isEmpty) {
           return const Center(
             child: Padding(
@@ -80,21 +80,12 @@ class LocationsPage extends StatelessWidget {
               ),
               child: LocationCard(
                 location: location,
-                onTap: () {
-                  // TODO: Navigate to location details
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text('Tapped on ${location.address}'),
-                      duration: const Duration(seconds: 1),
-                    ),
-                  );
-                },
               ),
             );
           },
         );
 
-      case LocationsStatus.error:
+      case LocationListStatus.error:
         return Center(
           child: Padding(
             padding: const EdgeInsets.all(LaPaddings.large),
@@ -107,9 +98,9 @@ class LocationsPage extends StatelessWidget {
                   color: Colors.red,
                 ),
                 const SizedBox(height: LaPaddings.medium),
-                Text(
+                const Text(
                   'Error loading locations',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w500,
                   ),
@@ -129,7 +120,7 @@ class LocationsPage extends StatelessWidget {
                 LaButton(
                   text: 'Retry',
                   onTap: () {
-                    context.read<LocationsCubit>().init();
+                    context.read<LocationListCubit>().init();
                   },
                 ),
               ],

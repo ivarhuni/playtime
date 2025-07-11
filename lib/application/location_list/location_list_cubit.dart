@@ -4,14 +4,14 @@ import 'package:la/application/core/base_cubit.dart';
 import 'package:la/domain/locations/entities/location.dart';
 import 'package:la/domain/locations/entities/location_capability.dart';
 
-part 'locations_state.dart';
+part 'location_list_state.dart';
 
 @injectable
-class LocationsCubit extends BaseCubit<LocationsState> {
-  LocationsCubit() : super(const LocationsState.initial());
+class LocationListCubit extends BaseCubit<LocationListState> {
+  LocationListCubit() : super(const LocationListState.initial());
 
   Future<void> init() async {
-    emit(const LocationsState.loading());
+    emit(const LocationListState.loading());
     
     // Mock location data
     final List<Location> mockLocations = [
@@ -60,6 +60,6 @@ class LocationsCubit extends BaseCubit<LocationsState> {
     // Simulate loading delay
     await Future.delayed(const Duration(milliseconds: 500));
     
-    emit(LocationsState.loaded(mockLocations));
+    emit(LocationListState.loaded(mockLocations));
   }
-}
+} 

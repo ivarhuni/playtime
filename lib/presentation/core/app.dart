@@ -10,7 +10,8 @@ import 'package:la/infrastructure/core/platform/platform_detector.dart';
 import 'package:la/presentation/core/localization/l10n.dart';
 import 'package:la/presentation/core/localization/user_locale.dart';
 import 'package:la/presentation/core/theme/la_theme.dart';
-import 'package:la/presentation/locations/locations_page.dart';
+import 'package:la/presentation/location_detail/location_detail_page.dart';
+import 'package:la/presentation/location_list/location_list_page.dart';
 import 'package:la/presentation/splash/splash_page.dart';
 import 'package:la/presentation/wizard/wizard_page.dart';
 import 'package:la/setup.dart';
@@ -18,6 +19,7 @@ import 'package:la/setup.dart';
 enum PageName {
   splash("/splash"),
   locations("/"),
+  locationDetail("/location-detail"),
   wizard("/wizard"),
   main("/main");
 
@@ -72,7 +74,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             onGenerateTitle: (BuildContext context) => S.of(context).app_name,
             navigatorKey: App.navigatorKey,
             routes: {
-              PageName.locations.route: (BuildContext context) => const LocationsPage(),
+              PageName.locations.route: (BuildContext context) => const LocationListPage(),
               PageName.splash.route: (BuildContext context) => const SplashPage(),
               PageName.wizard.route: (BuildContext context) => const WizardPage(),
             },
@@ -92,7 +94,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             onGenerateTitle: (BuildContext context) => S.of(context).app_name,
             navigatorKey: App.navigatorKey,
             routes: {
-              PageName.locations.route: (BuildContext context) => const LocationsPage(),
+              PageName.locations.route: (BuildContext context) => const LocationListPage(),
               PageName.splash.route: (BuildContext context) => const SplashPage(),
               PageName.wizard.route: (BuildContext context) => const WizardPage(),
             },
