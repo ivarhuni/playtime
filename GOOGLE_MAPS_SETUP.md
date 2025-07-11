@@ -1,100 +1,78 @@
-# Google Maps Setup Guide
+# Google Maps API Key Setup
 
-This guide explains how to set up Google Maps for the location detail feature in the Love Assistant app.
+This guide walks you through setting up Google Maps API keys securely for both Android and iOS platforms.
 
-## 🔑 Getting a Google Maps API Key
+## 1. Get Your Google Maps API Key
 
-1. **Go to Google Cloud Console**
-   - Visit [Google Cloud Console](https://console.cloud.google.com/)
-   - Create a new project or select an existing one
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project or select an existing one
+3. Enable the following APIs:
+   - **Maps SDK for Android**
+   - **Maps SDK for iOS** (if planning iOS support)
+4. Go to "Credentials" → "Create Credentials" → "API Key"
+5. Copy your API key
+6. **Important**: Restrict your API key:
+   - For Android: Add your app's package name (`is.play.playground`) and SHA-1 fingerprint
+   - For iOS: Add your app's bundle identifier
 
-2. **Enable Google Maps SDK**
-   - Navigate to "APIs & Services" > "Library"
-   - Search for "Maps SDK for Android"
-   - Click "Enable"
+## 2. Configure Android
 
-3. **Create API Key**
-   - Go to "APIs & Services" > "Credentials"
-   - Click "Create Credentials" > "API Key"
-   - Copy the generated API key
+### Add API Key to local.properties
+1. Open `android/local.properties`
+2. Replace `YOUR_GOOGLE_MAPS_API_KEY_HERE` with your actual API key:
+   ```
+   GOOGLE_MAPS_API_KEY=AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   ```
 
-4. **Restrict API Key (Recommended)**
-   - Click on your API key to edit it
-   - Under "Application restrictions", select "Android apps"
-   - Add your app's package name: `is.snjohus.love_assistant`
-   - Under "API restrictions", select "Maps SDK for Android"
-
-## 📱 Android Configuration
-
-### 1. Add API Key to Android Manifest
-
-Replace `YOUR_GOOGLE_MAPS_API_KEY_HERE` in `android/app/src/main/AndroidManifest.xml`:
-
-```xml
-<meta-data 
-    android:name="com.google.android.geo.API_KEY"
-    android:value="AIza...your-actual-api-key-here"/>
+### Get SHA-1 Fingerprint (for API key restriction)
+Run this command in the project root:
+```bash
+cd android && ./gradlew signingReport
 ```
+Copy the SHA-1 fingerprint from the debug keystore and add it to your API key restrictions in Google Cloud Console.
 
-### 2. Permissions Already Configured ✅
+## 3. Configure iOS (Future)
 
-The following permissions are already added to `AndroidManifest.xml`:
-- `ACCESS_FINE_LOCATION` - For precise user location
-- `ACCESS_COARSE_LOCATION` - For approximate user location  
-- `INTERNET` - For map tiles and geocoding
+### Add API Key to Config.plist
+1. Open `ios/Runner/Config.plist`
+2. Replace `YOUR_GOOGLE_MAPS_API_KEY_HERE` with your actual API key:
+   ```xml
+   <key>GOOGLE_MAPS_API_KEY</key>
+   <string>AIzaSyBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</string>
+   ```
 
-### 3. Package Dependencies Already Added ✅
+## 4. Security Notes
 
-The following packages are already in `pubspec.yaml`:
-- `google_maps_flutter` - Google Maps integration
-- `geolocator` - Location services
-- `url_launcher` - Opening maps apps
+- **Never commit API keys to version control**
+- The `local.properties` and `Config.plist` files are already in `.gitignore`
+- Use API key restrictions in Google Cloud Console
+- Monitor your API usage and set up billing alerts
 
-## 🍎 iOS Configuration (TODO)
+## 5. Testing
 
-iOS support is planned for future implementation. The current focus is on Android.
+After setting up your API key:
+1. Run `flutter clean`
+2. Run `flutter pub get`
+3. Run your app on an Android device or emulator
+4. Navigate to a location detail screen to see the map
 
-Required for iOS:
-- Add API key to `ios/Runner/AppDelegate.swift`
-- Configure location permissions in `Info.plist`
-- Enable Maps SDK for iOS in Google Cloud Console
+## 6. Troubleshooting
 
-## 🧪 Testing the Setup
+### Common Issues:
+- **Gray map with "For development purposes only"**: API key not properly configured
+- **Map not showing**: Check API key restrictions and ensure Maps SDK for Android is enabled
+- **"This app is not authorized"**: SHA-1 fingerprint not added to API key restrictions
 
-1. **Add your API key** to AndroidManifest.xml
-2. **Run the app** on an Android device/emulator
-3. **Navigate to any location** from the location list
-4. **Grant location permission** when prompted
-5. **Verify map loads** correctly
-6. **Test "Open in Maps"** button functionality
+### Debug Steps:
+1. Check `android/local.properties` has correct API key
+2. Verify API key restrictions in Google Cloud Console
+3. Ensure Maps SDK for Android is enabled
+4. Check logcat for detailed error messages: `flutter logs`
 
-## 🔧 Troubleshooting
+## 7. Production Considerations
 
-### Map doesn't load
-- Verify API key is correct and not restricted too heavily
-- Check that Maps SDK for Android is enabled
-- Ensure device has internet connection
-
-### Location permission issues
-- Check that location services are enabled on device
-- Verify app has location permissions in device settings
-
-### "Open in Maps" doesn't work
-- Ensure Google Maps or another maps app is installed
-- Test with different map applications
-
-## 💰 Pricing
-
-Google Maps has a free tier with generous limits:
-- 25,000 map loads per month free
-- $2-7 per 1000 additional requests
-
-For a playground app, this should be sufficient for development and moderate usage.
-
-## 🔒 Security Best Practices
-
-1. **Restrict your API key** to only your app's package
-2. **Don't commit API keys** to version control
-3. **Use different keys** for development/production
-4. **Monitor usage** in Google Cloud Console
-5. **Set up billing alerts** to avoid unexpected charges 
+Before releasing to production:
+1. Create a separate API key for production
+2. Set up proper API key restrictions
+3. Enable billing and set up usage alerts
+4. Consider using ProGuard to obfuscate your release builds 

@@ -26,7 +26,7 @@ class LocationDetailDrawer extends StatelessWidget {
     return DraggableScrollableSheet(
       initialChildSize: 0.6, // 60% of screen as specified
       minChildSize: 0.6,
-      maxChildSize: 0.9,
+      maxChildSize: 1.0, // Allow full screen coverage
       builder: (context, scrollController) {
         return Container(
           decoration: const BoxDecoration(
@@ -57,6 +57,9 @@ class LocationDetailDrawer extends StatelessWidget {
                     _buildDistanceSection(context),
                     const SizedBox(height: 24),
                     _buildActionButtons(context),
+                    const SizedBox(height: 32),
+                    // Additional content for expanded view
+                    _buildAdditionalInfo(context),
                     const SizedBox(height: 40), // Extra padding at bottom
                   ],
                 ),
@@ -277,6 +280,65 @@ class LocationDetailDrawer extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildAdditionalInfo(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Additional Information',
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: theme.colorScheme.onSurface,
+          ),
+        ),
+        const SizedBox(height: 16),
+        _buildInfoCard(context, 'Safety', 'All equipment regularly inspected and maintained according to safety standards.'),
+        const SizedBox(height: 12),
+        _buildInfoCard(context, 'Age Range', 'Suitable for children ages 2-12 years old.'),
+        const SizedBox(height: 12),
+        _buildInfoCard(context, 'Accessibility', 'Wheelchair accessible paths and nearby parking available.'),
+        const SizedBox(height: 12),
+        _buildInfoCard(context, 'Tips', 'Best visited during morning hours for cooler weather and fewer crowds.'),
+      ],
+    );
+  }
+
+  Widget _buildInfoCard(BuildContext context, String title, String content) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(
+          color: theme.colorScheme.outline.withOpacity(0.2),
+          width: 0.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: theme.textTheme.bodyLarge?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            content,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              height: 1.3,
+            ),
+          ),
+        ],
       ),
     );
   }

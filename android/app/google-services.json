@@ -1,21 +1,40 @@
 {
   "project_info": {
-    "project_number": "433068001982",
-    "project_id": "loveassistantgeminiai",
-    "storage_bucket": "loveassistantgeminiai.firebasestorage.app"
+    "project_number": "925646340115",
+    "project_id": "flappyhour-38806",
+    "storage_bucket": "flappyhour-38806.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:433068001982:android:aca853730956d280842cef",
+        "mobilesdk_app_id": "1:925646340115:android:9c48259436832beef07fe6",
         "android_client_info": {
-          "package_name": "is.snjohus.love_assistant"
+          "package_name": "com.example.flappy_hour"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAVo7v4RNIx-DdlE3ebMJCtqODSHDEP-3k"
+          "current_key": "AIzaSyA6-iGnbw74u9xTn8rrPE4K45UXjurDoYY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:925646340115:android:3a3eb0a159792f9cf07fe6",
+        "android_client_info": {
+          "package_name": "is.play.playground"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6-iGnbw74u9xTn8rrPE4K45UXjurDoYY"
         }
       ],
       "services": {

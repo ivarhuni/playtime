@@ -61,6 +61,7 @@ app.*.map.json
 .env.*.local
 secrets.dart
 api_keys.dart
+ios/Runner/Config.plist
 
 # Test Coverage
 coverage/
