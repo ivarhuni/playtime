@@ -1,0 +1,32 @@
+part of 'locations_cubit.dart';
+
+enum LocationsStatus {
+  initial,
+  loading,
+  loaded,
+  error,
+}
+
+class LocationsState extends Equatable {
+  final LocationsStatus status;
+  final String? errorMessage;
+
+  const LocationsState._({
+    required this.status,
+    this.errorMessage,
+  });
+
+  const LocationsState.initial() : this._(status: LocationsStatus.initial);
+
+  const LocationsState.loading() : this._(status: LocationsStatus.loading);
+
+  const LocationsState.loaded() : this._(status: LocationsStatus.loaded);
+
+  const LocationsState.error(String message) : this._(
+    status: LocationsStatus.error,
+    errorMessage: message,
+  );
+
+  @override
+  List<Object?> get props => [status, errorMessage];
+} 
