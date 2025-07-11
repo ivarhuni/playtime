@@ -37,11 +37,18 @@ You are working in the **PRESENTATION LAYER** - the user interface and interacti
 ## Widget Rules:
 - Keep widgets **stateless** unless absolutely necessary
 - **ALWAYS use `const` constructors** - critical for Flutter performance
+- **NEVER create methods that return widgets** - create dedicated widget classes instead
 - Use BlocBuilder/BlocSelector to subscribe to Cubit state
 - Separate widget logic into focused, reusable components
 - Follow atomic design hierarchy for organization
 - **Extract constants for ALL literals** - no magic numbers or strings in code
 - Implement proper accessibility semantics
+
+## Widget Organization:
+- **Extract complex UI into separate widget classes** in `feature/widgets/` folder
+- **Use composition over widget-returning methods** for better performance and testability
+- **Follow naming convention**: `FeatureSpecificWidget` (e.g., `LocationCard`, `ProfileHeader`)
+- **Keep widget files focused** - one main widget per file with related helper widgets
 
 ## State Management in UI:
 - NEVER use StatefulWidget for business logic
@@ -94,4 +101,5 @@ NEVER use:
 - Business logic in widget build methods
 - Direct external service calls from widgets
 - Magic numbers or hardcoded strings
-- **Non-const constructors** when const is available (performance killer!) 
+- **Non-const constructors** when const is available (performance killer!)
+- **Methods that return widgets** - create dedicated widget classes in feature/widgets/ folder instead 
