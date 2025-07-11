@@ -28,6 +28,7 @@ You are working in the **APPLICATION LAYER** - the orchestration and state manag
 ## Cubit Rules:
 - ALWAYS extend BaseCubit (no exceptions)
 - Use dependency injection - inject repositories via constructor
+- **"new" is forbidden outside generated code - use GetIt for everything**
 - Emit state changes via BehaviorSubject streams
 - Handle errors gracefully with proper state transitions
 - Keep methods focused and single-purpose

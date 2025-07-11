@@ -16,6 +16,7 @@ You are working in the **INFRASTRUCTURE LAYER** - the external world interface l
 - Hive cache implementations
 - Platform-specific services
 - External API integrations
+- **Model Layer**: External API DTOs with json_serializable (separate from Domain entities)
 - Data mappers/converters (DTOs ↔ Entities)
 - Authentication providers
 - File system operations
@@ -29,6 +30,7 @@ You are working in the **INFRASTRUCTURE LAYER** - the external world interface l
 - Domain entity creation with business rules
 
 ## Repository Implementation Rules:
+- **Annotate every concrete class with @injectable and bind to interface**
 - Implement domain repository interfaces
 - Use Hive for local caching
 - Expose BehaviorSubject streams for reactive data
@@ -46,6 +48,7 @@ You are working in the **INFRASTRUCTURE LAYER** - the external world interface l
 
 ## Caching Rules:
 - Use Hive for all local data persistence
+- **Streams emit cached value immediately, then update on fresh data**
 - Implement proper cache invalidation strategies
 - Cache at the repository level, not service level
 - Use BehaviorSubject to emit cached data immediately

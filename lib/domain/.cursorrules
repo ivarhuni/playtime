@@ -28,6 +28,7 @@ You are working in the **DOMAIN LAYER** - the core business logic layer.
 
 ## Value Objects Rules:
 - ALWAYS use Value Objects for domain primitives
+- **Strict null-safety throughout** - no nullable types unless absolutely necessary
 - Validate in constructor, fail fast with clear errors
 - Make them immutable and comparable
 - Include parsing, formatting, and validation logic
@@ -53,6 +54,13 @@ ALWAYS use:
 - Pure interfaces for repositories
 - Immutable domain objects
 - Clear domain-specific failures
+
+## Testing Strategy:
+- **BDD-style tests with builder pattern**
+- Use offline service implementations - no mocks required
+- Focus on business rule validation
+- Test edge cases and domain invariants
+- Keep tests pure and deterministic
 
 NEVER use:
 - External dependencies

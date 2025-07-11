@@ -39,11 +39,12 @@ You are working in the **PRESENTATION LAYER** - the user interface and interacti
 - Use BlocBuilder/BlocSelector to subscribe to Cubit state
 - Separate widget logic into focused, reusable components
 - Follow atomic design hierarchy for organization
-- Extract constants for magic numbers and strings
+- **Extract constants for ALL literals** - no magic numbers or strings in code
 - Implement proper accessibility semantics
 
 ## State Management in UI:
 - NEVER use StatefulWidget for business logic
+- **UI never pulls—always subscribes** via BlocBuilder/BlocSelector
 - Subscribe to Cubits via BlocBuilder/BlocSelector
 - Only use StatefulWidget for pure UI state (animations, focus, etc.)
 - Extract complex widget logic into separate classes
