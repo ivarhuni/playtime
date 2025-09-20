@@ -44,14 +44,16 @@ android {
         applicationId = "is.play.playground"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = flutter.minSdkVersion
+        minSdk = 23
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
         
         // Pass Google Maps API key to AndroidManifest.xml
+        def apiKey = localProperties.getProperty('GOOGLE_MAPS_API_KEY', 'AIzaSyDzi9kdtM-lhmyWwWIa-CnZdDzDvkkspx4')
+        println "Google Maps API Key loaded: ${apiKey}"
         manifestPlaceholders = [
-            googleMapsApiKey: localProperties.getProperty('GOOGLE_MAPS_API_KEY', 'YOUR_API_KEY_HERE')
+            googleMapsApiKey: apiKey
         ]
     }
 

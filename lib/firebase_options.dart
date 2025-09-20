@@ -17,17 +17,29 @@ import 'package:flutter/foundation.dart'
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
     if (kIsWeb) {
-      return web;
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        return ios;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for ios - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.macOS:
-        return macos;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for macos - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -40,49 +52,11 @@ class DefaultFirebaseOptions {
     }
   }
 
-  static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBS7LLoJlU-OkC-9tcF2i6Cwrx52Y1i5CM',
-    appId: '1:925646340115:web:b0135303978767a8f07fe6',
-    messagingSenderId: '925646340115',
-    projectId: 'flappyhour-38806',
-    authDomain: 'flappyhour-38806.firebaseapp.com',
-    storageBucket: 'flappyhour-38806.firebasestorage.app',
-    measurementId: 'G-B4RT4WG95W',
-  );
-
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyA6-iGnbw74u9xTn8rrPE4K45UXjurDoYY',
-    appId: '1:925646340115:android:3a3eb0a159792f9cf07fe6',
+    appId: '1:925646340115:android:0bd87576455f7097f07fe6',
     messagingSenderId: '925646340115',
     projectId: 'flappyhour-38806',
     storageBucket: 'flappyhour-38806.firebasestorage.app',
-  );
-
-  static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAQ_1oLukZGKLkPVMn-8FWLjo4OP0xzn6Y',
-    appId: '1:925646340115:ios:f5fcb717398bfcb3f07fe6',
-    messagingSenderId: '925646340115',
-    projectId: 'flappyhour-38806',
-    storageBucket: 'flappyhour-38806.firebasestorage.app',
-    iosBundleId: 'is.snjohus.loveAssistant',
-  );
-
-  static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAQ_1oLukZGKLkPVMn-8FWLjo4OP0xzn6Y',
-    appId: '1:925646340115:ios:9896053058a4d9c5f07fe6',
-    messagingSenderId: '925646340115',
-    projectId: 'flappyhour-38806',
-    storageBucket: 'flappyhour-38806.firebasestorage.app',
-    iosBundleId: 'is.play.playground',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAdq3NHj-SK2ktLJquOZHa5_vcR8bazDgM',
-    appId: '1:925646340115:web:362526e553822624f07fe6',
-    messagingSenderId: '925646340115',
-    projectId: 'flappyhour-38806',
-    authDomain: 'flappyhour-38806.firebaseapp.com',
-    storageBucket: 'flappyhour-38806.firebasestorage.app',
-    measurementId: 'G-WE3G6B8MHR',
   );
 }

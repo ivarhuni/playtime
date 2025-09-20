@@ -19,6 +19,19 @@ class $AssetsAnimationsGen {
   List<String> get values => [progress];
 }
 
+class $AssetsAudioGen {
+  const $AssetsAudioGen();
+
+  /// File path: assets/audio/Hands_Up_In_The_Sky.mp3
+  String get handsUpInTheSky => 'assets/audio/Hands_Up_In_The_Sky.mp3';
+
+  /// File path: assets/audio/Losing_Control.mp3
+  String get losingControl => 'assets/audio/Losing_Control.mp3';
+
+  /// List of all assets
+  List<String> get values => [handsUpInTheSky, losingControl];
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -1199,6 +1212,7 @@ class AppAssets {
   const AppAssets._();
 
   static const $AssetsAnimationsGen animations = $AssetsAnimationsGen();
+  static const $AssetsAudioGen audio = $AssetsAudioGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsIllustrationsGen illustrations = $AssetsIllustrationsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();

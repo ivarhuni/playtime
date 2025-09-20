@@ -15,6 +15,7 @@ class LocationDetailPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('🏗️ LocationDetailPage: Building with locationId: $locationId');
     return BlocProvider(
       create: (context) => GetIt.instance<LocationDetailCubit>()..loadLocation(locationId),
       child: const _LocationDetailPageView(),
@@ -29,13 +30,24 @@ class _LocationDetailPageView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<LocationDetailCubit, LocationDetailState>(
       builder: (context, state) {
+        print('🔄 LocationDetailPageView: State changed - ${state.status}');
+        print('🔄 LocationDetailPageView: Location: ${state.location?.address}');
+        print('🔄 LocationDetailPageView: User Location: ${state.userLocation}');
+        print('🔄 LocationDetailPageView: Permission: ${state.permissionStatus}');
+        print('🔄 LocationDetailPageView: Distance: ${state.distanceToLocation}');
+        print('🔄 LocationDetailPageView: Loading User Location: ${state.isLoadingUserLocation}');
+        
         if (state.status == LocationDetailStatus.loading) {
+          print('⏳ LocationDetailPageView: Building loading state');
           return _buildLoadingState();
         } else if (state.status == LocationDetailStatus.error) {
+          print('❌ LocationDetailPageView: Building error state: ${state.errorMessage}');
           return _buildErrorState(context, state.errorMessage ?? 'Unknown error');
         } else if (state.status == LocationDetailStatus.loaded && state.location != null) {
+          print('✅ LocationDetailPageView: Building loaded state');
           return _buildLocationView(context, state);
         } else {
+          print('⚠️ LocationDetailPageView: Building initial state');
           return _buildInitialState();
         }
       },

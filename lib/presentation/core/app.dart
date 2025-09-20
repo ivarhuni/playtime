@@ -7,10 +7,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:la/application/core/language/language_cubit.dart';
 import 'package:la/infrastructure/core/initialization/initialization_service.dart';
 import 'package:la/infrastructure/core/platform/platform_detector.dart';
+import 'package:la/presentation/auto_dj/auto_dj_page.dart';
 import 'package:la/presentation/core/localization/l10n.dart';
 import 'package:la/presentation/core/localization/user_locale.dart';
 import 'package:la/presentation/core/theme/la_theme.dart';
-import 'package:la/presentation/location_detail/location_detail_page.dart';
 import 'package:la/presentation/location_list/location_list_page.dart';
 import 'package:la/presentation/splash/splash_page.dart';
 import 'package:la/presentation/wizard/wizard_page.dart';
@@ -20,6 +20,7 @@ enum PageName {
   splash("/splash"),
   locations("/"),
   locationDetail("/location-detail"),
+  autoDj("/auto-dj"),
   wizard("/wizard"),
   main("/main");
 
@@ -29,7 +30,8 @@ enum PageName {
 }
 
 class App extends StatefulWidget {
-  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
   static UserLocale? userLocale;
 
   const App({super.key});
@@ -74,11 +76,16 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             onGenerateTitle: (BuildContext context) => S.of(context).app_name,
             navigatorKey: App.navigatorKey,
             routes: {
-              PageName.locations.route: (BuildContext context) => const LocationListPage(),
-              PageName.splash.route: (BuildContext context) => const SplashPage(),
-              PageName.wizard.route: (BuildContext context) => const WizardPage(),
+              PageName.locations.route: (BuildContext context) =>
+                  const LocationListPage(),
+              PageName.splash.route: (BuildContext context) =>
+                  const SplashPage(),
+              PageName.wizard.route: (BuildContext context) =>
+                  const WizardPage(),
+              PageName.autoDj.route: (BuildContext context) =>
+                  const AutoDjPage(),
             },
-            initialRoute: PageName.locations.route,
+            initialRoute: PageName.autoDj.route,
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,
@@ -87,18 +94,25 @@ class _AppState extends State<App> with WidgetsBindingObserver {
             ],
             supportedLocales: S.delegate.supportedLocales,
             locale: App.userLocale?.locale,
-            theme: LaTheme.cupertinoTheme(LaTheme.brightness ?? Brightness.light),
+            theme: LaTheme.cupertinoTheme(
+              LaTheme.brightness ?? Brightness.light,
+            ),
             debugShowCheckedModeBanner: false,
           )
         : MaterialApp(
             onGenerateTitle: (BuildContext context) => S.of(context).app_name,
             navigatorKey: App.navigatorKey,
             routes: {
-              PageName.locations.route: (BuildContext context) => const LocationListPage(),
-              PageName.splash.route: (BuildContext context) => const SplashPage(),
-              PageName.wizard.route: (BuildContext context) => const WizardPage(),
+              PageName.locations.route: (BuildContext context) =>
+                  const LocationListPage(),
+              PageName.splash.route: (BuildContext context) =>
+                  const SplashPage(),
+              PageName.wizard.route: (BuildContext context) =>
+                  const WizardPage(),
+              PageName.autoDj.route: (BuildContext context) =>
+                  const AutoDjPage(),
             },
-            initialRoute: PageName.locations.route,
+            initialRoute: PageName.autoDj.route,
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,

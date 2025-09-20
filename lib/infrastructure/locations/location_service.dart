@@ -1,10 +1,9 @@
-import 'dart:math';
 import 'package:geolocator/geolocator.dart';
 import 'package:injectable/injectable.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:la/domain/core/value_objects/coordinates_value_object.dart';
 import 'package:la/domain/core/value_objects/distance_value_object.dart';
 import 'package:la/domain/locations/repositories/i_location_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 @LazySingleton(as: ILocationService)
 class LocationService implements ILocationService {
@@ -45,7 +44,8 @@ class LocationService implements ILocationService {
   @override
   Future<CoordinatesValueObject?> getCurrentLocation() async {
     try {
-      LocationPermissionStatus permissionStatus = await getLocationPermissionStatus();
+      LocationPermissionStatus permissionStatus =
+          await getLocationPermissionStatus();
       if (permissionStatus != LocationPermissionStatus.granted) {
         return null;
       }
@@ -90,14 +90,18 @@ class LocationService implements ILocationService {
   }
 
   @override
-  Future<bool> openInMaps(CoordinatesValueObject coordinates, {String? label}) async {
+  Future<bool> openInMaps(
+    CoordinatesValueObject coordinates, {
+    String? label,
+  }) async {
     if (coordinates.isInvalid) return false;
 
     try {
       // Android: Use geo URI scheme
       final String query = label != null ? '($label)' : '';
-      final String androidUrl = 'geo:${coordinates.latitude},${coordinates.longitude}?q=${coordinates.latitude},${coordinates.longitude}$query';
-      
+      final String androidUrl =
+          'geo:${coordinates.latitude},${coordinates.longitude}?q=${coordinates.latitude},${coordinates.longitude}$query';
+
       // TODO: Add iOS support
       // TODO: 1. Add platform detection (import 'dart:io' and use Platform.isIOS)
       // TODO: 2. Use iOS Apple Maps URL: 'maps://maps.apple.com/?ll=${coordinates.latitude},${coordinates.longitude}&q=${Uri.encodeComponent(label ?? '')}'
@@ -109,12 +113,13 @@ class LocationService implements ILocationService {
       // TODO: 6. Test on iOS device/simulator
 
       final Uri uri = Uri.parse(androidUrl);
-      
+
       if (await canLaunchUrl(uri)) {
         return await launchUrl(uri, mode: LaunchMode.externalApplication);
       } else {
         // Fallback to web Google Maps
-        final String webUrl = 'https://www.google.com/maps/search/?api=1&query=${coordinates.latitude},${coordinates.longitude}';
+        final String webUrl =
+            'https://www.google.com/maps/search/?api=1&query=${coordinates.latitude},${coordinates.longitude}';
         final Uri webUri = Uri.parse(webUrl);
         return await launchUrl(webUri, mode: LaunchMode.externalApplication);
       }
@@ -136,4 +141,4 @@ class LocationService implements ILocationService {
         return LocationPermissionStatus.unasked;
     }
   }
-} 
+}
