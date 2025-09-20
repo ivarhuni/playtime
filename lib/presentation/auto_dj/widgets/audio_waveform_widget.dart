@@ -33,6 +33,11 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
   bool _isControllerInitialized = false;
   String? _tempFilePath;
   bool _isExtracting = false;
+  // Keep waveform style values centralized
+  static const double _waveThickness = 2.0;
+  static const double _waveSpacing = 3.0; // must be > _waveThickness
+  int _lastNoOfSamples = 0;
+  double _lastWidth = 0.0;
 
   @override
   void initState() {
@@ -96,7 +101,7 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
           await _playerController!.preparePlayer(
             path: tempPath,
             shouldExtractWaveform: true,
-            noOfSamples: 150, // Good balance between detail and performance
+            noOfSamples: 120, // Initial; will be updated after layout
           );
 
           if (mounted) {
@@ -117,6 +122,45 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
         }
       }
     }
+  }
+
+  int _calculateSamplesForWidth(double width) {
+    final perBar = _waveThickness + _waveSpacing;
+    if (perBar <= 0) return 120;
+    final samples = (width / perBar).floor();
+    // Clamp to a reasonable range to avoid heavy processing
+    final clamped = samples.clamp(32, 800);
+    return clamped.toInt();
+  }
+
+  void _ensureSamplesForWidth(double width) {
+    if (!_isControllerInitialized || _tempFilePath == null) return;
+    if (width <= 0) return;
+
+    final targetSamples = _calculateSamplesForWidth(width);
+    if (_lastNoOfSamples == targetSamples && (_lastWidth - width).abs() < 1.0) {
+      return;
+    }
+
+    _lastNoOfSamples = targetSamples;
+    _lastWidth = width;
+
+    // Re-prepare with updated number of samples to fit width cleanly
+    // Schedule after frame to avoid doing async work during build
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || _playerController == null) return;
+      try {
+        await _playerController!.preparePlayer(
+          path: _tempFilePath!,
+          shouldExtractWaveform: true,
+          noOfSamples: targetSamples,
+        );
+        if (!mounted) return;
+        setState(() {});
+      } catch (e) {
+        debugPrint('Failed to update samples for width: $e');
+      }
+    });
   }
 
   @override
@@ -164,9 +208,16 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
+        // Ensure we have valid constraints
+        final availableWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : MediaQuery.of(context).size.width - 32; // Fallback with padding
+
+        _ensureSamplesForWidth(availableWidth);
+
         return Container(
           height: widget.height,
-          width: constraints.maxWidth, // Use available width
+          width: availableWidth,
           decoration: BoxDecoration(
             color: LaTheme.surface(),
             borderRadius: BorderRadius.circular(8.0),
@@ -175,72 +226,80 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
               width: 1.0,
             ),
           ),
-          child: Stack(
-            children: [
-              // Waveform with built-in tap-to-seek
-              GestureDetector(
-                onTapUp: (details) {
-                  // Calculate the tapped position as a percentage of the waveform width
-                  final tapX = details.localPosition.dx;
-                  final waveformWidth = constraints.maxWidth;
-                  final percentage = (tapX / waveformWidth).clamp(0.0, 1.0);
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8.0),
+            child: Stack(
+              children: [
+                // Waveform with built-in tap-to-seek
+                GestureDetector(
+                  onTapUp: (details) {
+                    // Calculate the tapped position as a percentage of the waveform width
+                    final tapX = details.localPosition.dx;
+                    final waveformWidth = availableWidth;
+                    final percentage = (tapX / waveformWidth).clamp(0.0, 1.0);
 
-                  // Convert to duration based on track total duration
-                  final seekPosition = Duration(
-                    milliseconds:
-                        (widget.trackState.totalDuration.inMilliseconds *
-                                percentage)
-                            .round(),
-                  );
+                    // Convert to duration based on track total duration
+                    final seekPosition = Duration(
+                      milliseconds:
+                          (widget.trackState.totalDuration.inMilliseconds *
+                                  percentage)
+                              .round(),
+                    );
 
-                  debugPrint(
-                    '🎯 Waveform tapped at: ${_formatDuration(seekPosition)}',
-                  );
-                  widget.onSeek(seekPosition);
-                },
-                child: AudioFileWaveforms(
-                  size: Size(constraints.maxWidth, widget.height),
-                  playerController: _playerController!,
-                  waveformType: WaveformType.fitWidth,
-                  enableSeekGesture:
-                      false, // Disable built-in seeking, use our own
-                  playerWaveStyle: PlayerWaveStyle(
-                    fixedWaveColor:
-                        widget.waveformColor ??
-                        LaTheme.onSurface().withOpacity(0.6),
-                    liveWaveColor: widget.progressColor ?? LaTheme.primary(),
-                    showSeekLine: false,
-                    spacing: 3.0,
-                    waveThickness: 2.0,
+                    debugPrint(
+                      '🎯 Waveform tapped at: ${_formatDuration(seekPosition)}',
+                    );
+                    widget.onSeek(seekPosition);
+                  },
+                  child: SizedBox(
+                    width: availableWidth,
+                    height: widget.height,
+                    child: AudioFileWaveforms(
+                      size: Size(availableWidth, widget.height),
+                      playerController: _playerController!,
+                      waveformType: WaveformType.fitWidth,
+                      enableSeekGesture:
+                          false, // Disable built-in seeking, use our own
+                      playerWaveStyle: PlayerWaveStyle(
+                        fixedWaveColor:
+                            widget.waveformColor ??
+                            LaTheme.onSurface().withOpacity(0.6),
+                        liveWaveColor:
+                            widget.progressColor ?? LaTheme.primary(),
+                        showSeekLine: false,
+                        spacing: _waveSpacing,
+                        waveThickness: _waveThickness,
+                      ),
+                    ),
                   ),
                 ),
-              ),
-              // Track info overlay
-              Positioned(
-                bottom: 4,
-                left: 8,
-                right: 8,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      _formatDuration(widget.trackState.currentPosition),
-                      style: LaTheme.font.body12.copyWith(
-                        color: LaTheme.onSurface(),
-                        fontSize: 10,
+                // Track info overlay
+                Positioned(
+                  bottom: 4,
+                  left: 8,
+                  right: 8,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        _formatDuration(widget.trackState.currentPosition),
+                        style: LaTheme.font.body12.copyWith(
+                          color: LaTheme.onSurface(),
+                          fontSize: 10,
+                        ),
                       ),
-                    ),
-                    Text(
-                      _formatDuration(widget.trackState.totalDuration),
-                      style: LaTheme.font.body12.copyWith(
-                        color: LaTheme.onSurface(),
-                        fontSize: 10,
+                      Text(
+                        _formatDuration(widget.trackState.totalDuration),
+                        style: LaTheme.font.body12.copyWith(
+                          color: LaTheme.onSurface(),
+                          fontSize: 10,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -250,9 +309,16 @@ class _AudioWaveformWidgetState extends State<AudioWaveformWidget> {
   Widget _buildPlaceholderWaveform() {
     return LayoutBuilder(
       builder: (context, constraints) {
+        // Ensure we have valid constraints
+        final availableWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : MediaQuery.of(context).size.width - 32; // Fallback with padding
+
+        _ensureSamplesForWidth(availableWidth);
+
         return Container(
           height: widget.height,
-          width: constraints.maxWidth,
+          width: availableWidth,
           decoration: BoxDecoration(
             color: LaTheme.surface(),
             borderRadius: BorderRadius.circular(8.0),

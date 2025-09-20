@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:la/domain/locations/entities/location.dart';
 import 'package:la/domain/locations/entities/location_capability.dart';
+import 'package:la/presentation/auto_dj/auto_dj_page.dart';
 import 'package:la/presentation/core/navigation/navigation_service.dart';
 import 'package:la/presentation/core/theme/la_theme.dart';
 import 'package:la/presentation/core/widgets/atoms/import.dart';
@@ -20,7 +21,7 @@ class LocationCard extends StatelessWidget {
       onTap: () {
         NavigationService().navigateTo(
           context,
-          LocationDetailPage(locationId: location.id),
+          const AutoDjPage(),
         );
       },
       borderRadius: BorderRadius.circular(LaCornerRadius.large),
@@ -51,7 +52,9 @@ class LocationCard extends StatelessWidget {
                               height: 48,
                               decoration: BoxDecoration(
                                 color: Colors.grey[300],
-                                borderRadius: BorderRadius.circular(LaCornerRadius.small),
+                                borderRadius: BorderRadius.circular(
+                                  LaCornerRadius.small,
+                                ),
                               ),
                               child: const Icon(
                                 Icons.location_on,
@@ -68,9 +71,9 @@ class LocationCard extends StatelessWidget {
                         ),
                 ),
               ),
-              
+
               const SizedBox(width: LaPaddings.small),
-              
+
               // Content
               Expanded(
                 child: Column(
@@ -87,9 +90,9 @@ class LocationCard extends StatelessWidget {
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    
+
                     const SizedBox(height: 4),
-                    
+
                     // Capabilities and Size
                     Row(
                       children: [
@@ -126,22 +129,23 @@ class LocationCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    
+
                     const SizedBox(height: 4),
-                    
+
                     // Star rating
                     Row(
                       children: [
                         ...List.generate(5, (index) {
                           final isFilled = index < location.starRating.floor();
-                          final isHalf = index == location.starRating.floor() && 
-                                        location.starRating % 1 >= 0.5;
-                          
+                          final isHalf =
+                              index == location.starRating.floor() &&
+                              location.starRating % 1 >= 0.5;
+
                           return Icon(
                             isHalf ? Icons.star_half : Icons.star,
                             size: 14,
-                            color: isFilled || isHalf 
-                                ? Colors.amber[600] 
+                            color: isFilled || isHalf
+                                ? Colors.amber[600]
                                 : Colors.grey[300],
                           );
                         }),
@@ -176,4 +180,4 @@ class LocationCard extends StatelessWidget {
         return Colors.green[400]!;
     }
   }
-} 
+}
